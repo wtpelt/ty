@@ -1,6 +1,9 @@
 <div class="homepage">
   <div class="featured-release">
     <div class="album-section album-section-home">
+      <div class="album-video-div">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/UQIahWhU6J0?si=1j0nMgcFfix9M8jd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
       <span class="featured-title">Latest Release</span>
       <div class="album-19-player-img album-player-img">
       </div>
@@ -8,29 +11,27 @@
         <iframe class="album-iframe" style="border: 0; height: 400px;"
           src="https://bandcamp.com/EmbeddedPlayer/album=3428808215/size=large/bgcol=333333/linkcol=ffffff/artwork=none/track=3002106704/transparent=true/"
           seamless title="Embers of a Forgotten Prayer Revibed by Liquid Bloom - Bandcamp Player"><a
-            href="https://liquidbloom.bandcamp.com/album/embers-of-a-forgotten-prayer-revibed">Embers of a Forgotten Prayer Revibed by Liquid Bloom, Bloomurian, Mah Ze Tar</a></iframe>
+            href="https://liquidbloom.bandcamp.com/album/embers-of-a-forgotten-prayer-revibed">Embers of a Forgotten
+            Prayer Revibed by Liquid Bloom, Bloomurian, Mah Ze Tar</a></iframe>
+      </div>
+      <a class="sndClickLink mt-2" href="https://liquidbloom.bandcamp.com/album/embers-of-a-forgotten-prayer-revibed"
+        target="_blank" rel="nofollow noreferer noopener">
+        {{ otherPlatformsButtonText }} </a>
     </div>
-    <a class="sndClickLink mt-2" href="https://liquidbloom.bandcamp.com/album/embers-of-a-forgotten-prayer-revibed" target="_blank"
-      rel="nofollow noreferer noopener">
-    {{ otherPlatformsButtonText }} </a>
   </div>
-</div>
-@if (showSection) {
+  @if (showSection) {
   <div class="social-section container">
     <div class="facebook-feed">
       <iframe
         src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Ftylepathy.music&tabs=timeline&width=340&height=1000&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId"
         class="facebook-feed" width="340" height="1000" style="border: none; overflow: hidden" scrolling="no"
         frameborder="0" title="Tylepathy Facebook Page Feed"
-      allow="autoplay *; clipboard-write *; encrypted-media *; picture-in-picture *; web-share *"></iframe>
+        allow="autoplay *; clipboard-write *; encrypted-media *; picture-in-picture *; web-share *"></iframe>
     </div>
   </div>
-}
-<div class="mt-4 mb-1 spotify-tylepathy-preview">
-  @if (showSpotifyPlaylist) {
-  <iframe style="border-radius:12px"
-    src="https://open.spotify.com/embed/playlist/1MbSpfRjYwfvxh7zlsGYe6?utm_source=generator&theme=0" width="100%"
-      height="2790" frameBorder="0" title="Tylepathy Spotify Playlist"
-    allow="autoplay *; clipboard-write *; encrypted-media *; fullscreen *; picture-in-picture *" loading="lazy"></iframe>
   }
-</div>
+  <div class="mt-4 mb-1 spotify-tylepathy-preview">
+    @if (showSpotifyPlaylist) {
+      <iframe class="spotify-iframe" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1MbSpfRjYwfvxh7zlsGYe6?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    }
+  </div>

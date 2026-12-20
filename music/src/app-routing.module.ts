@@ -23,6 +23,8 @@ import { Album16Component } from './app/music/album-16/album-16.component';
 import { Album17Component } from './app/music/album-17/album-17.component';
 import { Album18Component } from './app/music/album-18/album-18.component';
 import { Album19Component } from './app/music/album-19/album-19.component';
+import { Album20Component } from './app/music/album-20/album-20.component';
+import { Album21Component } from './app/music/album-21/album-21.component';
 import { PrivacyComponent } from './app/privacy/privacy.component';
 const routes: Routes = [
   {
@@ -175,6 +177,20 @@ const routes: Routes = [
         },
       },
       {
+        path: 'i-love-my-life-with-you',
+        component: Album20Component,
+        data: {
+          bgImg: 'album20BgImg',
+        },
+      },
+      {
+        path: 'watermellow',
+        component: Album21Component,
+        data: {
+          bgImg: 'album21BgImg',
+        },
+      },
+      {
         path: '',
         component: LatestMusicComponent,
         // put the latest/featured album's bgImg variable here
@@ -185,12 +201,12 @@ const routes: Routes = [
   {
     path: 'about',
     component: AboutComponent,
-    data: { bgImg: 'albumSixBgImg', bgPosition: 'center' },
+    data: { bgImg: 'aboutBgImg', bgPosition: 'center' },
   },
   {
     path: 'privacy',
     component: PrivacyComponent,
-    data: { bgImg: 'albumSixBgImg', bgPosition: 'center' },
+    data: { bgImg: 'aboutBgImg', bgPosition: 'center' },
   },
   {
     path: '',

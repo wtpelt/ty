@@ -1,40 +1,39 @@
 <footer>
-  <!-- <hr /> -->
+  <nav class="footer-platforms" aria-label="Listen to Tylepathy online">
+    <div class="footer-platforms-grid">
+      @for (link of platformLinks; track link.name) {
+      <a class="footer-platform-tile" [href]="link.href"
+        [attr.target]="link.href.startsWith('mailto:') ? null : '_blank'"
+        [attr.rel]="link.href.startsWith('mailto:') ? null : 'nofollow noreferrer noopener'"
+        [attr.title]="link.title">
+        <img class="footer-platform-icon"
+          [class.footer-platform-icon--soundcloud]="link.name === 'SoundCloud'"
+          [class.footer-platform-icon--apple-music]="link.name === 'Apple Music'"
+          [src]="link.aboutIcon || link.icon" [alt]="link.name + ' icon'" width="40" height="40" />
+      </a>
+      }
+    </div>
+  </nav>
+
   <div class="footer-copyright">
-    <div class="social-row-footer">
-      <a href="mailto:tylepathy@gmail.com">
-        <img class="email-icon social-icons" src="assets/envelope-closed.svg" alt="email icon"
-          title="Send an email to Tylepathy" width="30" height="30" /></a>
-      <a href="https://open.spotify.com/artist/0gmsKbuwxcnx55OVwcMUoa?si=V72FnIunTL6i7gc1A5tQzA" target="_blank"
-        rel="nofollow noreferer noopener">
-        <img class="social-icons" src="assets/spotify-logo-white.png" alt="Spotify icon" title="Spotify - Tylepathy" width="30" height="30" />
-      </a>
-      <a href="https://music.apple.com/us/artist/tylepathy/1508796575" target="_blank"
-      rel="nofollow noreferer noopener">
-      <img class="social-icons" src="assets/apple-music-logo-white.svg" alt="Apple Music icon" title="Apple Music - Tylepathy" width="30" height="30" />
-    </a>
-      <a href="https://linktr.ee/tylepathy" target="_blank" rel="nofollow noreferer noopener">
-        <img class="social-icons" src="assets/linktree-icon-white.png" alt="Linktree icon"
-          title="Linktree - All Tylepathy Links " width="30" height="30" />
-      </a>
-      <a href="https://www.facebook.com/tylepathy.music" target="_blank" rel="nofollow noreferer noopener">
-        <img class="social-icons" src="assets/facebook-icon-white.svg" alt="Facebook icon"
-          title="Facebook - Tylepathy" width="30" height="30" />
-      </a>
-      <a href="https://twitter.com/tylepathy" target="_blank" rel="nofollow noreferer noopener">
-        <img class="social-icons" src="assets/twitter-icon-white.svg" alt="Twitter icon" title="Twitter - Tylepathy" width="30" height="30" />
-      </a>
-      <a href="https://www.instagram.com/tylepathy" target="_blank" rel="nofollow noreferer noopener">
-        <img class="social-icons" src="assets/instagram-icon-white.png" alt="Instagram icon"
-          title="Instagram - Tylepathy" width="30" height="30" />
-      </a>
-    </div>
-    <!-- <hr /> -->
-    <div class="copyright-row">
-      Copyright &copy; {{ copyrightYear }} Tylepathy
-    </div>
-    <div class="privacy-row pb-3">
-      <a routerLink="/privacy" class="privacy-link text-decoration-none">Privacy Policy</a>
+    <div class="footer-bottom-link-section">
+      <div class="social-row-footer">
+        @for (link of socialLinks; track link.name) {
+        <a [href]="link.href"
+          [attr.target]="link.href.startsWith('mailto:') ? null : '_blank'"
+          [attr.rel]="link.href.startsWith('mailto:') ? null : 'nofollow noreferrer noopener'">
+          <img class="social-icons" [class.email-icon]="link.name === 'Email'"
+            [class.soundcloud-icon]="link.name === 'SoundCloud'" [src]="link.icon"
+            [alt]="link.name + ' icon'" [title]="link.title" width="30" height="30" />
+        </a>
+        }
+      </div>
+      <div class="copyright-row">
+        Copyright &copy; {{ copyrightYear }} Tylepathy
+      </div>
+      <div class="privacy-row pb-3">
+        <a routerLink="/privacy" class="privacy-link text-decoration-none">Privacy Policy</a>
+      </div>
     </div>
   </div>
   <div id="site-credits" style="display:none;text-align:center;margin-bottom: 15px;">

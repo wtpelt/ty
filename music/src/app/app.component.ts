@@ -32,7 +32,7 @@ export class AppComponent implements OnInit {
   defaultBgSize: string = 'contain';
 
   // whatever image you want to feature for the homepage
-  homeBgImg: string = 'album-19-bg-img';
+  homeBgImg: string = 'album-21-bg-img';
 
   // Object to store image configuration against respective keys
   private imageConfig: { [key: string]: ImageConfig } = {
@@ -116,10 +116,22 @@ export class AppComponent implements OnInit {
       imgClass: 'album-19-bg-img',
       position: this.defaultPosition,
     },
+    album20BgImg: {
+      imgClass: 'album-20-bg-img',
+      position: this.defaultPosition,
+    },
+    album21BgImg: {
+      imgClass: 'album-21-bg-img',
+      position: this.defaultPosition,
+    },
     homeBgImg: {
       imgClass: this.homeBgImg,
       position: this.defaultPosition,
       // bgSize: this.defaultBgSize,
+    },
+    aboutBgImg: {
+      imgClass: 'about-bg-img',
+      position: 'top',
     },
   };
 

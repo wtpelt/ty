@@ -11,7 +11,7 @@ import { otherPlatformsButtonText } from '../shared/button-label';
 export class HomeComponent implements OnInit, AfterViewInit {
   title = 'home';
   showSection = false;
-  showSpotifyPlaylist = false;
+  showSpotifyPlaylist = true;
   otherPlatformsButtonText = otherPlatformsButtonText;
 
   constructor(private cdr: ChangeDetectorRef) {}
@@ -27,7 +27,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting && !this.showSpotifyPlaylist) {
-            this.showSpotifyPlaylist = true;
+            this.showSpotifyPlaylist = false;
             this.cdr.detectChanges(); // Manually trigger change detection
             observer.disconnect();
           }
@@ -46,7 +46,7 @@ export class HomeComponent implements OnInit, AfterViewInit {
     } else {
       // Fallback for browsers without IntersectionObserver
       setTimeout(() => {
-        this.showSpotifyPlaylist = true;
+        this.showSpotifyPlaylist = false;
         this.cdr.detectChanges();
       }, 3000);
     }

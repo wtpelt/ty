@@ -34,6 +34,8 @@ export class MusicComponent implements OnInit {
   album17 = '/music/cesty-snu';
   album18 = '/music/ripples-through-time-haquin-revibe';
   album19 = '/music/embers-of-a-forgotten-prayer-tylepathy-remix';
+  album20 = '/music/i-love-my-life-with-you';
+  album21 = '/music/watermellow';
   constructor(private route: ActivatedRoute) {}
 
   title = 'music';

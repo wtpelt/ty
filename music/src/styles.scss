@@ -1,9 +1,12 @@
+
 .album-iframe {
   width: 500px;
 }
 
 .social-row-footer a {
-  margin: 0 15px 0 15px;
+  margin: 0 0 0 0;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 
 body {
@@ -413,7 +416,7 @@ img::selection {
 }
 
 .social-icons {
-  width: 30px;
+  width: 2.5rem;
   height: auto;
 
   &:hover {
@@ -423,9 +426,11 @@ img::selection {
 
 .social-row-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  margin: 5px 0;
+  margin: 0 0;
+  row-gap: 4px;
 }
 
 .email-icon {
@@ -449,7 +454,7 @@ img::selection {
   background: {
     size: contain;
     repeat: no-repeat;
-    image: url("./assets/tylepathy-rainbow-logo-small.png");
+    image: url("./assets/tylepathy-logo-v2.png");
   }
 
   transition: all 0.2s ease;
@@ -804,6 +809,19 @@ app-root {
     }
   }
 
+  .album-20-player-img {
+    background: {
+      image: url("./assets/album-20/album-20-artwork-medium.png");
+    }
+  }
+
+  .album-21-player-img {
+    background: {
+      image: url("./assets/album-21/album-21-artwork-medium.png");
+    }
+  }
+
+
 
   .logo-img-album-one {
     background: {
@@ -916,6 +934,18 @@ app-root {
   .logo-img-album-19 {
     background: {
       image: url("./assets/album-19/album-19-artwork-small.png");
+    }
+  }
+
+  .logo-img-album-20 {
+    background: {
+      image: url("./assets/album-20/album-20-artwork-small.png");
+    }
+  }
+
+  .logo-img-album-21 {
+    background: {
+      image: url("./assets/album-21/album-21-artwork-small.png");
     }
   }
 
@@ -1039,12 +1069,36 @@ app-root {
     }
   }
 
+  .album-20-bg-img {
+    background: {
+      image: url("./assets/album-20/album-20-artwork-large-cropped-v2.png");
+    }
+  }
+
+  .album-20-home-bg-img {
+    background: {
+      image: url("./assets/album-20/album-20-artwork-large-cropped-v2.png");
+    }
+  }
+
+  .album-21-bg-img {
+    background: {
+      image: url("./assets/album-21/album-21-artwork-large-cropped.png");
+    }
+  }
+
   // ABOUT
   .tylepathy-about-img {
     background-position: center;
     background-size: cover !important;
     background: {
-      image: url("./assets/about-tylepathy-v4-large.jpg");
+      image: url("./assets/about-tylepathy-sky.jpg");
+    }
+  }
+
+  .about-bg-img {
+    background: {
+      image: url("./assets/clouds-about.jpg");
     }
   }
 }
@@ -1164,6 +1218,18 @@ app-root {
     }
   }
 
+  .album-20-player-img {
+    background: {
+      image: url("./assets/album-20/album-20-artwork-medium.png");
+    }
+  }
+
+  .album-21-player-img {
+    background: {
+      image: url("./assets/album-21/album-21-artwork-medium.png");
+    }
+  }
+
   .logo-img-album-one {
     background: {
       image: url("./assets/album-one-artwork-xs.jpg");
@@ -1275,6 +1341,18 @@ app-root {
   .logo-img-album-19 {
     background: {
       image: url("./assets/album-19/album-19-artwork-xs.png");
+    }
+  }
+
+  .logo-img-album-20 {
+    background: {
+      image: url("./assets/album-20/album-20-artwork-xs.png");
+    }
+  }
+
+  .logo-img-album-21 {
+    background: {
+      image: url("./assets/album-21/album-21-artwork-xs.png");
     }
   }
 
@@ -1398,6 +1476,24 @@ app-root {
     }
   }
 
+  .album-20-bg-img {
+    background: {
+      image: url("./assets/album-20/album-20-artwork-large-cropped-v2.png");
+    }
+  }
+
+  .album-20-home-bg-img {
+    background: {
+      image: url("./assets/album-20/album-20-artwork-medium-cropped-v2.png");
+    }
+  }
+
+  .album-21-bg-img {
+    background: {
+      image: url("./assets/album-21/album-21-artwork-medium-cropped.png");
+    }
+  }
+
 
   #tracklist li .tracktime {
     font-size: 14px !important;
@@ -1407,7 +1503,7 @@ app-root {
     background-position: center;
     background-size: cover !important;
     background: {
-      image: url("./assets/about-tylepathy-v4-small.jpg");
+      image: url("./assets/about-tylepathy-sky.jpg");
     }
   }
 }
@@ -1471,16 +1567,14 @@ body {
 }
 
 @media only screen and (min-width: 1150px) {
-  .album-video-iframe {
-  margin-right: 1rem;
-  margin-bottom: 0;
+  .album-video-div .album-video-iframe {
+    margin-bottom: 0;
   }
 }
 
 @media only screen and (max-width: 1149px) {
-  .album-video-iframe {
-  margin-right: 0;
-  margin-bottom: 1rem;
+  .album-video-div .album-video-iframe {
+    margin-bottom: 1rem;
   }
 }
 

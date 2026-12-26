@@ -1,5 +1,4 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { trigger, transition, style, animate } from '@angular/animations';
 
 @Component({
@@ -7,6 +6,7 @@ import { trigger, transition, style, animate } from '@angular/animations';
     templateUrl: './privacy.component.html',
     styleUrls: ['./privacy.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
       trigger('fadeInOut', [
         transition(':enter', [

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -8,11 +8,12 @@ import { filter } from 'rxjs/operators';
     templateUrl: './header.component.html',
     styleUrls: ['./header.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule]
 })
 export class HeaderComponent implements OnInit {
   myUrl: any;
-  title: string;
+  title = '';
   isMenuCollapsed = true;
   albumOne = '/music/regen-deep-ambient-remixes';
   albumTwo = '/music/regen-ambient-meditations';

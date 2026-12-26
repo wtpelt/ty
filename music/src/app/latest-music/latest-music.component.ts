@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { otherPlatformsButtonText } from '../shared/button-label';
 
@@ -7,6 +6,7 @@ import { otherPlatformsButtonText } from '../shared/button-label';
     selector: 'app-latest-music',
     templateUrl: './latest-music.component.html',
     styleUrls: ['./latest-music.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
 })
 export class LatestMusicComponent {

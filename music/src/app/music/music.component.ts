@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { otherPlatformsButtonText } from '../shared/button-label';
@@ -9,11 +8,12 @@ import { otherPlatformsButtonText } from '../shared/button-label';
     templateUrl: './music.component.html',
     styleUrls: ['./music.component.scss'],
     standalone: true,
-    imports: [CommonModule, RouterModule]
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RouterModule]
 })
 export class MusicComponent implements OnInit {
-  bgImg: string;
-  bgPosition: string;
+  bgImg = '';
+  bgPosition = '';
 
   albumOne = '/music/regen-deep-ambient-remixes';
   albumTwo = '/music/regen-ambient-meditations';

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { NgClass } from '@angular/common';
@@ -19,15 +19,16 @@ interface ImageConfig {
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [NgClass, HeaderComponent, HomeComponent, RouterOutlet, LatestMusicComponent, FooterComponent]
 })
 export class AppComponent implements OnInit {
   title = 'home';
-  public name: string;
-  bgImg: string;
-  bgPosition: string;
-  isHomepage: boolean;
-  isMainMusicPage: boolean;
+  public name = '';
+  bgImg = '';
+  bgPosition = '';
+  isHomepage = false;
+  isMainMusicPage = false;
   defaultPosition: string = 'center';
   defaultBgSize: string = 'contain';
 

@@ -1,24 +1,20 @@
-import { Component, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, AfterViewInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { otherPlatformsButtonText } from '../shared/button-label';
 
 @Component({
     selector: 'app-home',
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
 })
-export class HomeComponent implements OnInit, AfterViewInit {
+export class HomeComponent implements AfterViewInit {
   title = 'home';
   showSection = false;
   showSpotifyPlaylist = false;
   otherPlatformsButtonText = otherPlatformsButtonText;
 
   constructor(private cdr: ChangeDetectorRef) {}
-
-  ngOnInit(): void {
-    // Intentionally empty - use AfterViewInit for lazy loading
-  }
 
   ngAfterViewInit(): void {
     // Use Intersection Observer for lazy loading Spotify playlist

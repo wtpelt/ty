@@ -1,10 +1,10 @@
-import { enableProdMode, importProvidersFrom } from '@angular/core';
+import { enableProdMode, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
 
 import { environment } from './environments/environment';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
-import { AppRoutingModule } from 'src/app-routing.module';
+import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app/app.component';
 
 if (environment.production) {
@@ -12,6 +12,6 @@ if (environment.production) {
 }
 
 bootstrapApplication(AppComponent, {
-    providers: [importProvidersFrom(BrowserModule, AppRoutingModule)]
+    providers: [provideZoneChangeDetection(), importProvidersFrom(BrowserModule, AppRoutingModule)]
 })
   .catch((err) => console.error(err));

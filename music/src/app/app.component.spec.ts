@@ -62,10 +62,10 @@ describe('AppComponent', () => {
     fixture = TestBed.createComponent(AppComponent);
     component = fixture.componentInstance;
     router = TestBed.inject(Router);
-    fixture.detectChanges();
   });
 
   it('should create the app', () => {
+    fixture.detectChanges();
     expect(component).toBeTruthy();
   });
 

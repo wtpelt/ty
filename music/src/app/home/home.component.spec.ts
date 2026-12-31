@@ -20,4 +20,11 @@ describe('HomeComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should credit Tylepathy for the featured Watermellow cover', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Artwork by Tylepathy');
+    expect(compiled.querySelector('[role="img"]')?.getAttribute('aria-label'))
+      .toContain('Watermellow cover');
+  });
 });

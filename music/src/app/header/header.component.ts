@@ -1,7 +1,11 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { HostedPlayerService } from '../player/hosted-player.service';
+import { formatPlaybackTime } from '../player/hosted-track';
+import { PlayGlyphComponent } from '../player/play-glyph.component';
+import { BackgroundViewService } from '../player/background-view.service';
 
 @Component({
     selector: 'app-header',
@@ -9,9 +13,11 @@ import { filter } from 'rxjs/operators';
     styleUrls: ['./header.component.scss'],
     standalone: true,
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterModule]
+    imports: [RouterModule, PlayGlyphComponent]
 })
 export class HeaderComponent implements OnInit {
+  readonly player = inject(HostedPlayerService);
+  readonly backgroundView = inject(BackgroundViewService);
   myUrl: any;
   title = '';
   isMenuCollapsed = true;
@@ -80,5 +86,52 @@ export class HeaderComponent implements OnInit {
 
   closeMenu(): void {
     this.isMenuCollapsed = true;
+  }
+
+  togglePlayback(): void {
+    void this.player.toggle();
+  }
+
+  playPrevious(): void {
+    void this.player.playPrevious();
+  }
+
+  playNext(): void {
+    void this.player.playNext();
+  }
+
+  seek(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.player.seek(Number(input.value));
+  }
+
+  setVolume(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.player.setVolume(Number(input.value));
+  }
+
+  closePlayer(): void {
+    this.player.close();
+  }
+
+  enterBackgroundView(): void {
+    this.closeMenu();
+    this.backgroundView.enter();
+  }
+
+  volumePercent(): number {
+    return this.player.volume() * 100;
+  }
+
+  formatTime(seconds: number): string {
+    return formatPlaybackTime(seconds);
+  }
+
+  progressPercent(): number {
+    const duration = this.player.duration();
+    if (!duration) {
+      return 0;
+    }
+    return (this.player.currentTime() / duration) * 100;
   }
 }

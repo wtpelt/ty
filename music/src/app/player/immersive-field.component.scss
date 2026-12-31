@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  pointer-events: none;
+}
+
+.immersive-canvas,
+.immersive-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.immersive-canvas {
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  background: #05040a center / cover no-repeat;
+  transition: opacity 0.45s ease;
+}
+
+.immersive-canvas.is-active {
+  opacity: 1;
+}
+
+.page-field-probe {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.immersive-glow {
+  width: 28vmax;
+  height: 28vmax;
+  margin: -14vmax 0 0 -14vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f4ecff55, #c9b6ff22 42%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .immersive-canvas {
+    transition: none;
+  }
+
+  .immersive-glow {
+    display: none;
+  }
+}

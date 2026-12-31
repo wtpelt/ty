@@ -20,4 +20,9 @@ describe('AlbumSixComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should credit Martin Bridge and Abzzolum for the cover', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Artwork by Martin Bridge · Design by Abzzolum');
+  });
 });

@@ -1,21 +1,5 @@
-<div class="music-page">
-  <div class="latest-release">
-    <div class="album-section">
-      <!-- <div class="album-video-div">
-      </div> -->
-      <div class="album-twelve-player-img album-player-img">
-      </div>
-      <div class="web-sub-section-v2 web-sub-sect">
-        <iframe class="album-iframe" style="border: 0; height: 120px;"
-          src="https://bandcamp.com/EmbeddedPlayer/track=1573951458/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=none/transparent=true/"
-          seamless title="Lily Pad Lullaby (Sweet Dreams Mix) by Tylepathy - Bandcamp Player"><a href="https://tylepathy.bandcamp.com/track/lily-pad-lullaby-sweet-dreams-mix">Lily Pad Lullaby (Sweet
-            Dreams Mix) by Tylepathy</a></iframe>
-      </div>
-      <a class="sndClickLink" href="https://distrokid.com/hyperfollow/tylepathy/lily-pad-lullaby-sweet-dreams-mix" target="_blank"
-      rel="nofollow noreferer noopener">
-      {{ otherPlatformsButtonText }}
-    </a>
-    </div>
-  </div>
-
-</div>
+<app-hosted-release
+  [tracks]="tracks"
+  artworkClass="album-twelve-player-img"
+  [buyUrl]="buyUrl"
+  [platformsUrl]="platformsUrl" />

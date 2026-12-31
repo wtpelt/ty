@@ -20,4 +20,9 @@ describe('AlbumFiveComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should credit Amanda Sage for the cover artwork', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Artwork by Amanda Sage');
+  });
 });

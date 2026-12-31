@@ -20,4 +20,9 @@ describe('AlbumTwelveComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should credit Simon Haiduk for the cover artwork', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Artwork by Simon Haiduk');
+  });
 });

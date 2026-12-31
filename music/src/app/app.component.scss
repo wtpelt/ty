@@ -1,7 +1,58 @@
 #full-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
   background-size: contain;  // Default background-size
   background-repeat: repeat;
 }
+
+.page-stage {
+  flex: 1 0 auto;
+}
+
+app-footer {
+  margin-top: auto;
+}
+
+#full-wrap.is-immersive {
+  background-image: none !important;
+  background-color: transparent;
+}
+
+.page-stage.page-enter {
+  animation: page-enter 320ms ease;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-stage.page-enter {
+    animation: none;
+  }
+}
+
 .album-player-img:hover {
   cursor: alias;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

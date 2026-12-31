@@ -1,11 +1,20 @@
+<app-immersive-field></app-immersive-field>
 <div id="full-wrap" [ngClass]="getBgImg()" [style.background-position]="getBgPosition()" [style.background-size]="getBgSize()">
   <app-header></app-header>
-  @if (isHomepage) {
-    <app-home></app-home>
-  }
-  <router-outlet></router-outlet>
-  @if (isMainMusicPage) {
-    <app-latest-music></app-latest-music>
-  }
+  <div #pageStage class="page-stage">
+    @if (isHomepage) {
+      <app-home></app-home>
+    }
+    <router-outlet></router-outlet>
+    @if (isMainMusicPage) {
+      <app-latest-music></app-latest-music>
+    }
+  </div>
   <app-footer></app-footer>
 </div>
+@if (backgroundView.active()) {
+  <button type="button" class="background-view-dismiss" (click)="backgroundView.exit()">
+    <span class="visually-hidden">Exit background view</span>
+    <span class="background-view-hint">Click or press Esc to return</span>
+  </button>
+}

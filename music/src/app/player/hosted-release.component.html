@@ -1,0 +1,45 @@
+<div class="album-section">
+  <figure class="album-art-figure">
+    <div class="hosted-artwork-stage" appArtworkLens [class.is-playing]="isReleasePlaying">
+      <div [class]="artworkClass + ' album-player-img'" role="img" [attr.aria-label]="artworkLabel"></div>
+      <button type="button" class="hosted-artwork-play" (click)="toggleRelease()"
+        [attr.aria-pressed]="isReleasePlaying"
+        [attr.aria-label]="isReleasePlaying ? 'Pause ' + artworkTrack.title : 'Play ' + artworkTrack.title">
+        <app-play-glyph size="lg" [playing]="isReleasePlaying" />
+      </button>
+    </div>
+    @if (artworkCredit) {
+      <figcaption class="artwork-credit">{{ artworkCredit.caption }}</figcaption>
+    }
+  </figure>
+  @if (tracks.length > 1) {
+    <ol class="hosted-track-list">
+      @for (track of tracks; track track.id) {
+        <li>
+          <button type="button" class="hosted-track-choice" (click)="toggleTrack(track)"
+            [class.is-playing]="isTrackPlaying(track)"
+            [attr.aria-pressed]="isTrackPlaying(track)"
+            [attr.aria-label]="isTrackPlaying(track) ? 'Pause ' + track.title : 'Play ' + track.title">
+            <app-play-glyph [playing]="isTrackPlaying(track)" />
+            <span>{{ track.title }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+  }
+  <a class="sndClickLink" [href]="buyUrl" target="_blank" rel="nofollow noreferrer noopener">
+    Buy or Gift
+  </a>
+  <a class="sndClickLink" [href]="platformsUrl" target="_blank" rel="nofollow noreferer noopener">
+    {{ otherPlatformsButtonText }}
+  </a>
+  @if (youtubeSrc) {
+    <div class="album-video-div">
+      <iframe [id]="youtubeId" class="album-video-iframe" width="560" height="315"
+        [src]="safeYoutubeSrc" title="YouTube video player" frameborder="1"
+        allow="accelerometer *; autoplay *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; fullscreen *"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  }
+</div>

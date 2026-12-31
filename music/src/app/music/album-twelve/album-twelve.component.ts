@@ -1,15 +1,17 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { otherPlatformsButtonText } from '../../shared/button-label';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LILY_PAD_SWEET_DREAMS } from '../../player/hosted-track';
+import { HostedReleaseComponent } from '../../player/hosted-release.component';
 
 @Component({
-    selector: 'app-album-twelve',
-    templateUrl: './album-twelve.component.html',
-    styleUrls: ['./album-twelve.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: true,
+  selector: 'app-album-twelve',
+  templateUrl: './album-twelve.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: true,
+  imports: [HostedReleaseComponent],
 })
 export class AlbumTwelveComponent {
-  constructor() {}
+  readonly tracks = [LILY_PAD_SWEET_DREAMS];
+  readonly buyUrl = 'https://tylepathy.bandcamp.com/track/lily-pad-lullaby-sweet-dreams-mix';
+  readonly platformsUrl = 'https://distrokid.com/hyperfollow/tylepathy/lily-pad-lullaby-sweet-dreams-mix';
   title = 'Lily Pad Lullaby (Sweet Dreams Mix)';
-  otherPlatformsButtonText = otherPlatformsButtonText;
 }

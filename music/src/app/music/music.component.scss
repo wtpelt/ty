@@ -1,0 +1,39 @@
+.hosted-album-col {
+  position: relative;
+}
+
+.hosted-album-col .logo-img-wrap {
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.hosted-album-col.is-playing .logo-img-wrap {
+  box-shadow: 0 0 14px #c9b6ff88;
+}
+
+.grid-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hosted-album-col .logo-img-wrap {
+    overflow: hidden;
+  }
+}
+
+.grid-play:focus-visible {
+  outline: 2px solid #f3c6d8;
+  outline-offset: -4px;
+}

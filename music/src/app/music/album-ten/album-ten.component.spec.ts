@@ -21,4 +21,10 @@ describe('AlbumTenComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should host the suspended reverb mix', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('button[aria-label="Play Dreamstep Lovescape (Suspended Reverb Mix)"]')).toBeTruthy();
+    expect(compiled.querySelector('iframe.album-iframe')).toBeNull();
+  });
 });

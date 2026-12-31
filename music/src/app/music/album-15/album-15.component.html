@@ -1,21 +1,6 @@
-<div class="music-page">
-  <div class="latest-release">
-    <div class="album-section">
-      <!-- <div class="album-video-div">
-      </div> -->
-      <div class="album-15-player-img album-player-img"></div>
-
-      <div class="web-sub-section-v2 web-sub-sect">
-
-        <iframe class="album-iframe" style="border: 0; height: 120px"
-          src="https://bandcamp.com/EmbeddedPlayer/track=4252272581/size=large/bgcol=333333/linkcol=ffffff/tracklist=false/artwork=none/transparent=true/"
-          seamless title="Eta Carinae (Tylepathy Remix - Reborn in a Nebula) by Tylepathy - Bandcamp Player"><a href="https://tylepathy.bandcamp.com/track/eta-carinae-tylepathy-remix-reborn-in-a-nebula">Eta
-            Carinae (Tylepathy Remix - Reborn in a Nebula) by Tylepathy / Tylekinesis</a></iframe>
-      </div>
-      <a class="sndClickLink" href="https://distrokid.com/hyperfollow/tylekinesis/eta-carinae-tylepathy-remix-reborn-in-a-nebula" target="_blank"
-      rel="nofollow noreferer noopener">
-      {{ otherPlatformsButtonText }}
-    </a>
-    </div>
-  </div>
-</div>
+<app-hosted-release
+  [tracks]="tracks"
+  artworkClass="album-15-player-img"
+  [artworkCredit]="artworkCredit"
+  [buyUrl]="buyUrl"
+  [platformsUrl]="platformsUrl" />

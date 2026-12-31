@@ -20,4 +20,11 @@ describe('AlbumOneComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should credit Abzzolum for the cover artwork', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Artwork by Abzzolum');
+    expect(compiled.querySelector('[role="img"]')?.getAttribute('aria-label'))
+      .toContain('Artwork by Abzzolum');
+  });
 });

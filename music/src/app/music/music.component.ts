@@ -1,7 +1,11 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { RouterModule } from '@angular/router';
 import { otherPlatformsButtonText } from '../shared/button-label';
+import { ARTWORK_CREDITS, albumLinkLabel } from '../shared/artwork-credit';
+import { HostedPlayerService } from '../player/hosted-player.service';
+import { ArtworkLensDirective } from '../player/artwork-lens.directive';
+import { PlayGlyphComponent } from '../player/play-glyph.component';
 
 @Component({
     selector: 'app-music',
@@ -9,9 +13,10 @@ import { otherPlatformsButtonText } from '../shared/button-label';
     styleUrls: ['./music.component.scss'],
     standalone: true,
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterModule]
+    imports: [RouterModule, PlayGlyphComponent, ArtworkLensDirective]
 })
 export class MusicComponent implements OnInit {
+  readonly player = inject(HostedPlayerService);
   bgImg = '';
   bgPosition = '';
 
@@ -40,11 +45,36 @@ export class MusicComponent implements OnInit {
 
   title = 'music';
   otherPlatformsButtonText = otherPlatformsButtonText;
+  readonly credits = ARTWORK_CREDITS;
+  readonly albumLinkLabel = albumLinkLabel;
 
   ngOnInit(): void {
     const routeData = this.route.snapshot.data;
 
     this.bgImg = routeData.bgImg;
     this.bgPosition = routeData.bgPosition;
+  }
+
+  albumPlaying(albumId: string): boolean {
+    return this.player.track()?.albumId === albumId && this.player.playing();
+  }
+
+  albumPlayLabel(albumId: string, fallbackTitle: string): string {
+    const track = this.player.albumTrack(albumId);
+    const title = track?.title ?? fallbackTitle;
+    return this.albumPlaying(albumId) ? `Pause ${title}` : `Play ${title}`;
+  }
+
+  toggleAlbum(event: Event, albumId: string): void {
+    event.preventDefault();
+    event.stopPropagation();
+    if (this.player.track()?.albumId === albumId) {
+      void this.player.toggle();
+      return;
+    }
+    const track = this.player.albumTrack(albumId);
+    if (track) {
+      void this.player.playTrack(track);
+    }
   }
 }

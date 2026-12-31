@@ -21,4 +21,9 @@ describe('AlbumThreeComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should leave the unknown cover uncredited', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.artwork-credit')).toBeNull();
+  });
 });

@@ -20,4 +20,11 @@ describe('AlbumEightComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should credit Maggie Houtz and Abzzolum Digital Art for the cover', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Art by Maggie Houtz | Design by Abzzolum Digital Art');
+    expect(compiled.querySelector('[role="img"]')?.getAttribute('aria-label'))
+      .toContain('Art by Maggie Houtz | Design by Abzzolum Digital Art');
+  });
 });

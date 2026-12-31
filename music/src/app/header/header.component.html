@@ -19,5 +19,54 @@
         <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a>
       </li>
     </ul>
+    <button type="button" class="background-view-enter" (click)="enterBackgroundView()"
+      aria-label="Show only the background">
+      Background
+    </button>
   </div>
 </nav>
+@if (player.track(); as track) {
+  <div class="hosted-player" role="region" aria-label="Now playing" [class.is-playing]="player.playing()">
+    <a class="hosted-player-art-link" [routerLink]="track.page" [attr.aria-label]="'Open ' + track.title">
+      <img class="hosted-player-art" [src]="track.artwork" alt="">
+    </a>
+    <div class="hosted-player-meta">
+      <p class="hosted-player-title">{{ track.title }}</p>
+      <p class="hosted-player-artist">{{ track.artist }}</p>
+    </div>
+    <div class="hosted-player-transport">
+      <button type="button" class="hosted-player-skip" (click)="playPrevious()" aria-label="Previous track">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M14.5 5.5 8 12l6.5 6.5" />
+        </svg>
+      </button>
+      <button type="button" class="hosted-player-toggle" (click)="togglePlayback()"
+        [attr.aria-pressed]="player.playing()"
+        [attr.aria-label]="player.playing() ? 'Pause ' + track.title : 'Play ' + track.title">
+        <app-play-glyph [playing]="player.playing()" />
+      </button>
+      <button type="button" class="hosted-player-skip" (click)="playNext()" aria-label="Next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M9.5 5.5 16 12l-6.5 6.5" />
+        </svg>
+      </button>
+    </div>
+    <label class="hosted-player-seek">
+      <span class="visually-hidden">Playback position</span>
+      <input type="range" min="0" [max]="player.duration() || 0" step="0.1"
+        [value]="player.currentTime()" [style.--progress]="progressPercent() + '%'" (input)="seek($event)">
+    </label>
+    <p class="hosted-player-time">{{ formatTime(player.currentTime()) }} / {{ formatTime(player.duration()) }}</p>
+    <label class="hosted-player-volume">
+      <span class="visually-hidden">Volume</span>
+      <input type="range" min="0" max="1" step="0.01" [value]="player.volume()"
+        [style.--progress]="volumePercent() + '%'" (input)="setVolume($event)">
+    </label>
+    <button type="button" class="hosted-player-close" (click)="closePlayer()" aria-label="Close player">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M6.5 6.5 17.5 17.5" />
+        <path d="M17.5 6.5 6.5 17.5" />
+      </svg>
+    </button>
+  </div>
+}

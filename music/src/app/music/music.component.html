@@ -2,13 +2,13 @@
 
   <div class="music-list-wrap flex-container">
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{album21}} routerLinkActive="active" aria-label="View Watermellow album">
+      <a class="logo-img-wrap" routerLink={{album21}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Watermellow', credits.albumTwentyOne)">
         <div class="logo-img-album-21 logo-imgs" aria-hidden="true">
         </div>
       </a>
     </div>
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{album20}} routerLinkActive="active" aria-label="View i love my life with you album">
+      <a class="logo-img-wrap" routerLink={{album20}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('i love my life with you', credits.albumTwenty)">
         <div class="logo-img-album-20 logo-imgs" aria-hidden="true">
         </div>
       </a>
@@ -32,20 +32,25 @@
       </a>
     </div>
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{album16}} routerLinkActive="active" aria-label="View Organic Intelligence Regenerated album">
+      <a class="logo-img-wrap" routerLink={{album16}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Organic Intelligence Regenerated', credits.albumSixteen)">
         <div class="logo-img-album-16 logo-imgs" aria-hidden="true">
         </div>
       </a>
     </div>
-    <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{album15}} routerLinkActive="active" aria-label="View Eta Carinae (Reborn in a Nebula) album">
+    <div class="web-subsect-col hosted-album-col" [class.is-playing]="albumPlaying('eta-carinae-reborn-in-a-nebula')">
+      <a class="logo-img-wrap" appArtworkLens routerLink={{album15}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Eta Carinae (Reborn in a Nebula)', credits.albumFifteen)">
         <div class="logo-img-album-15 logo-imgs" aria-hidden="true">
         </div>
       </a>
+      <button type="button" class="grid-play" (click)="toggleAlbum($event, 'eta-carinae-reborn-in-a-nebula')"
+        [attr.aria-pressed]="albumPlaying('eta-carinae-reborn-in-a-nebula')"
+        [attr.aria-label]="albumPlayLabel('eta-carinae-reborn-in-a-nebula', 'Eta Carinae (Reborn in a Nebula)')">
+        <app-play-glyph [playing]="albumPlaying('eta-carinae-reborn-in-a-nebula')" />
+      </button>
     </div>
 
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{album14}} routerLinkActive="active" aria-label="View Forest Guardians Remixed album">
+      <a class="logo-img-wrap" routerLink={{album14}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Forest Guardians Remixed', credits.albumFourteen)">
         <div class="logo-img-album-14 logo-imgs" aria-hidden="true">
         </div>
       </a>
@@ -58,67 +63,87 @@
       </a>
     </div>
 
-    <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumTwelve}} routerLinkActive="active" aria-label="View Lily Pad Lullaby (Sweet Dreams Mix) album">
+    <div class="web-subsect-col hosted-album-col" [class.is-playing]="albumPlaying('lily-pad-lullaby-sweet-dreams-mix')">
+      <a class="logo-img-wrap" appArtworkLens routerLink={{albumTwelve}} routerLinkActive="active" aria-label="View Lily Pad Lullaby (Sweet Dreams Mix) album">
         <div class="logo-img-album-twelve logo-imgs" aria-hidden="true">
         </div>
       </a>
+      <button type="button" class="grid-play" (click)="toggleAlbum($event, 'lily-pad-lullaby-sweet-dreams-mix')"
+        [attr.aria-pressed]="albumPlaying('lily-pad-lullaby-sweet-dreams-mix')"
+        [attr.aria-label]="albumPlayLabel('lily-pad-lullaby-sweet-dreams-mix', 'Lily Pad Lullaby (Sweet Dreams Mix)')">
+        <app-play-glyph [playing]="albumPlaying('lily-pad-lullaby-sweet-dreams-mix')" />
+      </button>
     </div>
 
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumEleven}} routerLinkActive="active" aria-label="View Fragrance Regenerated album">
+      <a class="logo-img-wrap" routerLink={{albumEleven}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Fragrance Regenerated', credits.albumEleven)">
         <div class="logo-img-album-eleven logo-imgs" aria-hidden="true">
         </div>
       </a>
     </div>
 
-    <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumTen}} routerLinkActive="active" aria-label="View Dreamstep Lovescape (Suspended Reverb Mix) album">
+    <div class="web-subsect-col hosted-album-col" [class.is-playing]="albumPlaying('dreamstep-lovescape-suspended-reverb-mix')">
+      <a class="logo-img-wrap" appArtworkLens routerLink={{albumTen}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Dreamstep Lovescape (Suspended Reverb Mix)', credits.albumTen)">
         <div class="logo-img-album-ten logo-imgs" aria-hidden="true">
         </div>
       </a>
+      <button type="button" class="grid-play" (click)="toggleAlbum($event, 'dreamstep-lovescape-suspended-reverb-mix')"
+        [attr.aria-pressed]="albumPlaying('dreamstep-lovescape-suspended-reverb-mix')"
+        [attr.aria-label]="albumPlayLabel('dreamstep-lovescape-suspended-reverb-mix', 'Dreamstep Lovescape (Suspended Reverb Mix)')">
+        <app-play-glyph [playing]="albumPlaying('dreamstep-lovescape-suspended-reverb-mix')" />
+      </button>
     </div>
 
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumNine}} routerLinkActive="active" aria-label="View The Mycelium is Remixed album">
+      <a class="logo-img-wrap" routerLink={{albumNine}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('The Mycelium is Remixed', credits.albumNine)">
         <div class="logo-img-album-nine logo-imgs" aria-hidden="true">
         </div>
       </a>
     </div>
 
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumEight}} routerLinkActive="active" aria-label="View Breath: Portal to Stillness album">
+      <a class="logo-img-wrap" routerLink={{albumEight}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Breath: Portal to Stillness', credits.albumEight)">
         <div class="logo-img-album-eight logo-imgs" aria-hidden="true">
         </div>
       </a>
     </div>
 
-    <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumSeven}} routerLinkActive="active" aria-label="View Lily Pad Lullaby Symphony album">
+    <div class="web-subsect-col hosted-album-col" [class.is-playing]="albumPlaying('lily-pad-lullaby-symphony')">
+      <a class="logo-img-wrap" appArtworkLens routerLink={{albumSeven}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Lily Pad Lullaby Symphony', credits.albumSeven)">
         <div class="logo-img-album-seven logo-imgs" aria-hidden="true">
         </div>
       </a>
+      <button type="button" class="grid-play" (click)="toggleAlbum($event, 'lily-pad-lullaby-symphony')"
+        [attr.aria-pressed]="albumPlaying('lily-pad-lullaby-symphony')"
+        [attr.aria-label]="albumPlayLabel('lily-pad-lullaby-symphony', 'Lily Pad Lullaby')">
+        <app-play-glyph [playing]="albumPlaying('lily-pad-lullaby-symphony')" />
+      </button>
     </div>
 
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumSix}} routerLinkActive="active" aria-label="View Afar (Tylepathy Remixes) album">
+      <a class="logo-img-wrap" routerLink={{albumSix}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Afar (Tylepathy Remixes)', credits.albumSix)">
         <div class="logo-img-album-six logo-imgs" aria-hidden="true">
         </div>
       </a>
     </div>
 
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumFive}} routerLinkActive="active" aria-label="View One Giant Consciousness album">
+      <a class="logo-img-wrap" routerLink={{albumFive}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('One Giant Consciousness', credits.albumFive)">
         <div class="logo-img-album-five logo-imgs" aria-hidden="true">
         </div>
       </a>
     </div>
 
-    <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumFour}} routerLinkActive="active" aria-label="View Dreamstep Lovescape album">
+    <div class="web-subsect-col hosted-album-col" [class.is-playing]="albumPlaying('dreamstep-lovescape')">
+      <a class="logo-img-wrap" appArtworkLens routerLink={{albumFour}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('Dreamstep Lovescape', credits.albumFour)">
         <div class="logo-img-album-four logo-imgs" aria-hidden="true">
         </div>
       </a>
+      <button type="button" class="grid-play" (click)="toggleAlbum($event, 'dreamstep-lovescape')"
+        [attr.aria-pressed]="albumPlaying('dreamstep-lovescape')"
+        [attr.aria-label]="albumPlayLabel('dreamstep-lovescape', 'Dreamstep Lovescape')">
+        <app-play-glyph [playing]="albumPlaying('dreamstep-lovescape')" />
+      </button>
     </div>
 
     <div class="web-subsect-col">
@@ -129,14 +154,14 @@
     </div>
 
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumTwo}} routerLinkActive="active" aria-label="View ReGen: Ambient Meditations album">
+      <a class="logo-img-wrap" routerLink={{albumTwo}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('ReGen: Ambient Meditations', credits.albumTwo)">
         <div class="logo-img-album-two logo-imgs" aria-hidden="true">
         </div>
       </a>
     </div>
 
     <div class="web-subsect-col">
-      <a class="logo-img-wrap" routerLink={{albumOne}} routerLinkActive="active" aria-label="View ReGen: Deep Ambient Remixes album">
+      <a class="logo-img-wrap" routerLink={{albumOne}} routerLinkActive="active" [attr.aria-label]="albumLinkLabel('ReGen: Deep Ambient Remixes', credits.albumOne)">
         <div class="logo-img-album-one logo-imgs" aria-hidden="true">
         </div>
       </a>

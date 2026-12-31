@@ -24,4 +24,11 @@ describe('PrivacyComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should reserve music and artwork against scraping and AI training', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Content Rights');
+    expect(compiled.textContent).toContain('train or evaluate AI models');
+    expect(compiled.textContent).toContain('Cover artwork is credited on the pages that show it');
+  });
 });

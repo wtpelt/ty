@@ -1,0 +1,11 @@
+<span class="play-glyph" [class.is-playing]="playing" [class.is-large]="size === 'lg'" aria-hidden="true">
+  <svg viewBox="0 0 48 48" focusable="false">
+    <circle class="glyph-disc" cx="24" cy="24" r="22" />
+    @if (playing) {
+      <rect class="glyph-icon" x="17" y="14" width="5" height="20" rx="1" />
+      <rect class="glyph-icon" x="26" y="14" width="5" height="20" rx="1" />
+    } @else {
+      <polygon class="glyph-icon" points="19,14 19,34 35,24" />
+    }
+  </svg>
+</span>

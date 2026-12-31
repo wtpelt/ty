@@ -26,4 +26,9 @@ describe('FooterComponent', () => {
     const currentYear = new Date().getFullYear();
     expect(component.copyrightYear).toEqual(currentYear);
   });
+
+  it('should state that scraping and AI training are not allowed', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('No scraping or AI training without permission');
+  });
 });

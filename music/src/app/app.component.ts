@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnInit, ChangeDetectionStrategy, ViewChild, inject } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { NgClass } from '@angular/common';
@@ -6,6 +6,11 @@ import { HeaderComponent } from './header/header.component';
 import { HomeComponent } from './home/home.component';
 import { LatestMusicComponent } from './latest-music/latest-music.component';
 import { FooterComponent } from './footer/footer.component';
+import { EmbedYieldService } from './player/embed-yield.service';
+import { HostedPlayerService } from './player/hosted-player.service';
+import { ImmersiveFieldComponent } from './player/immersive-field.component';
+import { ArtworkLensService } from './player/artwork-lens.service';
+import { BackgroundViewService } from './player/background-view.service';
 
 // Interface to define the structure of an image configuration
 interface ImageConfig {
@@ -20,9 +25,9 @@ interface ImageConfig {
   styleUrls: ['./app.component.scss'],
     standalone: true,
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [NgClass, HeaderComponent, HomeComponent, RouterOutlet, LatestMusicComponent, FooterComponent]
+    imports: [NgClass, HeaderComponent, HomeComponent, RouterOutlet, LatestMusicComponent, FooterComponent, ImmersiveFieldComponent]
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit {
   title = 'home';
   public name = '';
   bgImg = '';
@@ -31,6 +36,12 @@ export class AppComponent implements OnInit {
   isMainMusicPage = false;
   defaultPosition: string = 'center';
   defaultBgSize: string = 'contain';
+  readonly player = inject(HostedPlayerService);
+  readonly backgroundView = inject(BackgroundViewService);
+  private embedYield = inject(EmbedYieldService);
+  private artworkLens = inject(ArtworkLensService);
+
+  @ViewChild('pageStage') private pageStage?: ElementRef<HTMLElement>;
 
   // whatever image you want to feature for the homepage
   homeBgImg: string = 'album-21-bg-img';
@@ -142,6 +153,9 @@ export class AppComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.embedYield.start();
+    this.artworkLens.start();
+    this.player.startHotkeys();
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
@@ -158,7 +172,37 @@ export class AppComponent implements OnInit {
         if (route.snapshot.data.bgPosition) {
           this.bgPosition = route.snapshot.data.bgPosition;
         }
+
+        queueMicrotask(() => this.playPageEnter());
       });
+  }
+
+  ngAfterViewInit(): void {
+    this.playPageEnter();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.backgroundView.active()) {
+      this.backgroundView.exit();
+    }
+  }
+
+  @HostListener('document:fullscreenchange')
+  onFullscreenChange(): void {
+    if (!document.fullscreenElement && this.backgroundView.active()) {
+      this.backgroundView.exit();
+    }
+  }
+
+  private playPageEnter(): void {
+    const stage = this.pageStage?.nativeElement;
+    if (!stage || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      return;
+    }
+    stage.classList.remove('page-enter');
+    void stage.offsetWidth;
+    stage.classList.add('page-enter');
   }
 
   getBgImg() {

@@ -20,4 +20,9 @@ describe('Album21Component', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should credit Tylepathy for the Watermellow cover', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Artwork by Tylepathy');
+  });
 });

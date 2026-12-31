@@ -64,9 +64,32 @@ describe('AppComponent', () => {
     router = TestBed.inject(Router);
   });
 
+  afterEach(() => {
+    document.body.classList.remove('is-background-view');
+  });
+
   it('should create the app', () => {
     fixture.detectChanges();
     expect(component).toBeTruthy();
+  });
+
+  it('should wrap routed pages in a transition stage', () => {
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.page-stage')).toBeTruthy();
+  });
+
+  it('should enter a background-only view from the header button', () => {
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const enter = compiled.querySelector('button[aria-label="Show only the background"]') as HTMLButtonElement;
+    expect(enter).toBeTruthy();
+    enter.click();
+    fixture.detectChanges();
+    expect(document.body.classList.contains('is-background-view')).toBeTrue();
+    expect(compiled.querySelector('.background-view-dismiss')).toBeTruthy();
+    (compiled.querySelector('.background-view-dismiss') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(document.body.classList.contains('is-background-view')).toBeFalse();
   });
 
   it('should display HomeComonent when isHomepage is true', () => {

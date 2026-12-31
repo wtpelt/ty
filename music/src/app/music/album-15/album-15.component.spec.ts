@@ -20,4 +20,10 @@ describe('AlbumTwelveComponent', () => {
   it('should create component', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should host the Eta Carinae remix', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('button[aria-label="Play Eta Carinae (Reborn in a Nebula)"]')).toBeTruthy();
+    expect(compiled.querySelector('iframe.album-iframe')).toBeNull();
+  });
 });

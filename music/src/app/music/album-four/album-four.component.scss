@@ -1,0 +1,83 @@
+.hosted-artwork-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0.4rem 0 0.85rem;
+}
+
+.hosted-artwork-stage.is-playing .album-four-player-img {
+  box-shadow: 5px 10px 8px #000, 0 0 22px #c9b6ff66;
+}
+
+.hosted-artwork-play {
+  position: absolute;
+  inset: 5px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hosted-artwork-play:focus-visible {
+  outline: 2px solid #f3c6d8;
+  outline-offset: -6px;
+}
+
+.hosted-track-seek {
+  width: min(500px, 90vw);
+  margin: 0 0 0.55rem;
+}
+
+.hosted-track-seek input {
+  width: 100%;
+  appearance: none;
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #e8d9ff var(--progress, 0%), #ffffff22 var(--progress, 0%));
+  cursor: pointer;
+}
+
+.hosted-track-seek input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #c9b6ff 55%, #6d5aa8);
+  box-shadow: 0 0 10px #c9b6ffaa;
+}
+
+.hosted-track-seek input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #c9b6ff;
+}
+
+.hosted-track-time {
+  margin: 0 0 0.85rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #f4ecff;
+  text-shadow: 1px 1px 0 #6d5aa8;
+}
+
+.sndClickLink {
+  margin-bottom: 0.75rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

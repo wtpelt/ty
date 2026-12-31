@@ -1,20 +1,8 @@
-<div class="album-section">
-  <div class="album-video-div">
-    <iframe class="album-video-iframe" width="560" height="315"
-      src="https://www.youtube.com/embed/Rcuu_JPdBjU?rel=0&color=1" title="YouTube video player" frameborder="1"
-      allow="accelerometer *; autoplay *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *"
-      referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
-  <div class="album-seven-player-img album-player-img">
-  </div>
-  <div class="web-sub-section-v2 web-sub-sect">
-    <iframe class="album-iframe" style="border: 0; height: 220px;"
-      src="https://bandcamp.com/EmbeddedPlayer/album=379895049/size=large/bgcol=333333/linkcol=fe7eaf/artwork=none/transparent=true/"
-      seamless title="Lily Pad Lullaby Symphony by Tylepathy - Bandcamp Player"><a href="https://tylepathy.bandcamp.com/album/lily-pad-lullaby-symphony">Lily Pad Lullaby Symphony by
-        Tylepathy</a></iframe>
-  </div>
-  <a class="sndClickLink" href="https://distrokid.com/hyperfollow/tylepathy/lily-pad-lullaby-symphony" target="_blank" rel="nofollow noreferer noopener">
-
-    {{ otherPlatformsButtonText }}
-  </a>
-</div>
+<app-hosted-release
+  [tracks]="tracks"
+  artworkClass="album-seven-player-img"
+  [artworkCredit]="artworkCredit"
+  [buyUrl]="buyUrl"
+  [platformsUrl]="platformsUrl"
+  [youtubeSrc]="youtubeSrc"
+  youtubeId="lily-pad-youtube" />
